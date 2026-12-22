@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "da3e7dfd56bf1559646d97d8c2e8ea767d37065953a651b68602ee8603932b3e",
-      "source": {
-        "revision": "a35e1aaf5e6d7ceec0a8bf0e6d8f7a09124bbd1b",
-        "path": "README.md",
-        "sha256": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 2, page 3, first sufficient track exchange",
-        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "In a weighted undirected multigraph let two expanded tours of weight $c$ contain distinct exchange tracks with common site $s$. Write $A$ for the segment from $s$ to the interior vertex $x$ of the first track and $B$ for the segment from $s$ to the interior vertex $y$ of the second track. Write $R,S$ for the rest of the respective tours, returning from $x,y$ to $s$. Let $Q$ be a joining path from $x$ to $y$ with unit edge weights. If the crossed pairs of segments meet only at $s$ and $Q$ meets the pieces only at its indicated endpoints, the two exchanged routes are simple cycles. Their total weight is $2c+2e(Q)$, so one of them has weight greater than $c$.",
@@ -35,7 +23,43 @@
           "title": "经过公共站点的轨道交换",
           "value": "Lean 命题明确列出两个交换圈，并保留端点相交条件与总权重。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Each of the three pieces in the new cycles has at least one edge because its endpoints are distinct.",
+        "correspondence": {
+          "conclusion": "The two concrete replacement routes are simple cycles whose weight sum exceeds twice the given maximum.",
+          "correspondence": "All expanded path pieces of the common-site exchange with specified endpoint intersections.",
+          "definitions": "A path records an ordered list of internal vertices and weights of its edges. The weight of a cycle is the sum of its ordered edge weights.",
+          "hypotheses": "Both initial tours have the common weight, and the joining path avoids the other vertices of both replacement routes.",
+          "reviewer": "site-review-HXsL5sDUEzNatKsF0v38tl6fWCYrKqCDaIZNCoLc-7A",
+          "scope": "All expanded path pieces of the common-site exchange with specified endpoint intersections.",
+          "source_statement": "The two concrete replacement routes are simple cycles whose weight sum exceeds twice the given maximum."
+        },
+        "dependencies": "List concatenation at the shared endpoints preserves simplicity under the stated intersection conditions.",
+        "domains": "All expanded path pieces of the common-site exchange with specified endpoint intersections.",
+        "evidence": {
+          "audit_sha256": "f636397bc8fee990607838a96654f1ba3d6d2ce4f0f1506cf4a2c23e4af5df9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3caf9271fe039de1d7cc332b3e682f78cadb217fb8726889d71bb48db06692ed"
+        },
+        "nonvacuity": "Three pairwise distinct vertices and unit-weight edge pieces give two triangle routes and satisfy the incidence constraints.",
+        "preparer": "site-publication-a35e1aaf5e6d7ceec0a8bf0e6d8f7a09124bbd1b",
+        "reviewer": "site-review-HXsL5sDUEzNatKsF0v38tl6fWCYrKqCDaIZNCoLc-7A",
+        "source_sha256": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c",
+        "target_digest": "da3e7dfd56bf1559646d97d8c2e8ea767d37065953a651b68602ee8603932b3e"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, page 3, first sufficient track exchange",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+        "revision": "a35e1aaf5e6d7ceec0a8bf0e6d8f7a09124bbd1b",
+        "sha256": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c"
+      },
+      "state": "ready",
+      "target_digest": "da3e7dfd56bf1559646d97d8c2e8ea767d37065953a651b68602ee8603932b3e"
     }
   }
 }
