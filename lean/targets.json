@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A00A-TrackExchangeThroughACommonSite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "da3e7dfd56bf1559646d97d8c2e8ea767d37065953a651b68602ee8603932b3e",
+      "source": {
+        "revision": "a35e1aaf5e6d7ceec0a8bf0e6d8f7a09124bbd1b",
+        "path": "README.md",
+        "sha256": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, page 3, first sufficient track exchange",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "In a weighted undirected multigraph let two expanded tours of weight $c$ contain distinct exchange tracks with common site $s$. Write $A$ for the segment from $s$ to the interior vertex $x$ of the first track and $B$ for the segment from $s$ to the interior vertex $y$ of the second track. Write $R,S$ for the rest of the respective tours, returning from $x,y$ to $s$. Let $Q$ be a joining path from $x$ to $y$ with unit edge weights. If the crossed pairs of segments meet only at $s$ and $Q$ meets the pieces only at its indicated endpoints, the two exchanged routes are simple cycles. Their total weight is $2c+2e(Q)$, so one of them has weight greater than $c$.",
+          "title": "Track exchange through a common site",
+          "value": "The Lean target gives the two substituted cycles and the exact total weight when the joining path meets only the named endpoints."
+        },
+        "zh": {
+          "statement": "在带权无向多重图中，设两个权重均为 $c$ 的展开巡回圈含有不同的交换轨道，这两条轨道有公共站点 $s$。记 $A$ 为 $s$ 到第一条轨道内部顶点 $x$ 的段，记 $B$ 为 $s$ 到第二条轨道内部顶点 $y$ 的段。其余部分分别为从 $x,y$ 回到 $s$ 的路 $R,S$。设 $Q$ 为从 $x$ 到 $y$ 的连路，且每条边的权重为一。若交叉拼接的两对路只在 $s$ 相交，而 $Q$ 只在指定端点与各段相交，则交换后得到两个简单圈。总权重为 $2c+2e(Q)$，故至少一个圈的权重大于 $c$。",
+          "title": "经过公共站点的轨道交换",
+          "value": "Lean 命题明确列出两个交换圈，并保留端点相交条件与总权重。"
+        }
+      }
+    }
+  }
 }
