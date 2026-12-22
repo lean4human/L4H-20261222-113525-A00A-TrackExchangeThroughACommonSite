@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single edge connector contributes two units of excess and produces cycles of length at least three.",
+      "clause": "source-claim",
+      "conclusion": "Both reassembled lists are simple cycles and their total excess is twice the positive connector length.",
+      "definitions": "Simple paths require distinct vertices, consecutive legal edges and a matching weight list.",
+      "dependencies": "Reversing the connector uses symmetry, preserves its sum and leaves the internal vertices distinct.",
+      "hypotheses": "The relation is symmetric, the two cross pairs meet only at the shared site, and the unit connector meets each of the four pieces only at the designated end.",
+      "nonvacuity": "A triangle with all edges of unit weight supplies the three singleton segments for each exchanged cycle under the local assumptions.",
+      "quantifiers": "The graph, three endpoints, five paths and common integer tour weight are all quantified.",
+      "scope_and_credit": "The first exchange on page three uses exactly these local intersection and weight data.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3caf9271fe039de1d7cc332b3e682f78cadb217fb8726889d71bb48db06692ed",
+  "repository": "lean4human/L4H-20261222-113525-A00A-TrackExchangeThroughACommonSite",
+  "reviewer_operation": "site-review-HXsL5sDUEzNatKsF0v38tl6fWCYrKqCDaIZNCoLc-7A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The graph, three endpoints, five paths and common integer tour weight are all quantified. Simple paths require distinct vertices, consecutive legal edges and a matching weight list. The relation is symmetric, the two cross pairs meet only at the shared site, and the unit connector meets each of the four pieces only at the designated end. Both reassembled lists are simple cycles and their total excess is twice the positive connector length.",
+  "source_digest": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c",
+  "target_id": "proposition"
+}

@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "These two cycles are simple and have total weight $2c+2e(Q)$, contrary to (1).",
+      "id": "source-claim",
+      "lean_fragment": "exchangeCycle G v₁ w₁ ∧ exchangeCycle G v₂ w₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a35e1aaf5e6d7ceec0a8bf0e6d8f7a09124bbd1b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the two substituted cycles and the exact total weight when the joining path meets only the named endpoints.",
+      "credit": "Xingzhi Zhan, arXiv preprint 2612.14683, version 1, December 2026.",
+      "motivation": "When does exchanging two track pieces at a common site yield heavier cycles?",
+      "statement": "In a weighted undirected multigraph let two expanded tours of weight $c$ contain distinct exchange tracks with common site $s$. Write $A$ for the segment from $s$ to the interior vertex $x$ of the first track and $B$ for the segment from $s$ to the interior vertex $y$ of the second track. Write $R,S$ for the rest of the respective tours, returning from $x,y$ to $s$. Let $Q$ be a joining path from $x$ to $y$ with unit edge weights. If the crossed pairs of segments meet only at $s$ and $Q$ meets the pieces only at its indicated endpoints, the two exchanged routes are simple cycles. Their total weight is $2c+2e(Q)$, so one of them has weight greater than $c$.",
+      "title": "Track exchange through a common site"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确列出两个交换圈，并保留端点相交条件与总权重。",
+      "credit": "结论和证明见詹兴致的 arXiv 预印本第一版。",
+      "motivation": "公共站点上的轨道交换何时产生更重的圈？",
+      "statement": "在带权无向多重图中，设两个权重均为 $c$ 的展开巡回圈含有不同的交换轨道，这两条轨道有公共站点 $s$。记 $A$ 为 $s$ 到第一条轨道内部顶点 $x$ 的段，记 $B$ 为 $s$ 到第二条轨道内部顶点 $y$ 的段。其余部分分别为从 $x,y$ 回到 $s$ 的路 $R,S$。设 $Q$ 为从 $x$ 到 $y$ 的连路，且每条边的权重为一。若交叉拼接的两对路只在 $s$ 相交，而 $Q$ 只在指定端点与各段相交，则交换后得到两个简单圈。总权重为 $2c+2e(Q)$，故至少一个圈的权重大于 $c$。",
+      "title": "经过公共站点的轨道交换"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A00A-TrackExchangeThroughACommonSite",
+  "review_scope": {
+    "boundary_cases": "Each of the three pieces in the new cycles has at least one edge because its endpoints are distinct.",
+    "correspondence": {
+      "conclusion": "The two concrete replacement routes are simple cycles whose weight sum exceeds twice the given maximum.",
+      "correspondence": "All expanded path pieces of the common-site exchange with specified endpoint intersections.",
+      "definitions": "A path records an ordered list of internal vertices and weights of its edges. The weight of a cycle is the sum of its ordered edge weights.",
+      "hypotheses": "Both initial tours have the common weight, and the joining path avoids the other vertices of both replacement routes.",
+      "reviewer": "site-review-HXsL5sDUEzNatKsF0v38tl6fWCYrKqCDaIZNCoLc-7A",
+      "scope": "All expanded path pieces of the common-site exchange with specified endpoint intersections.",
+      "source_statement": "The two concrete replacement routes are simple cycles whose weight sum exceeds twice the given maximum."
+    },
+    "dependencies": "List concatenation at the shared endpoints preserves simplicity under the stated intersection conditions.",
+    "domains": "All expanded path pieces of the common-site exchange with specified endpoint intersections.",
+    "nonvacuity": "Three pairwise distinct vertices and unit-weight edge pieces give two triangle routes and satisfy the incidence constraints.",
+    "preparer": "site-publication-a35e1aaf5e6d7ceec0a8bf0e6d8f7a09124bbd1b",
+    "reviewer": "site-review-HXsL5sDUEzNatKsF0v38tl6fWCYrKqCDaIZNCoLc-7A",
+    "source_sha256": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c",
+    "target_digest": "da3e7dfd56bf1559646d97d8c2e8ea767d37065953a651b68602ee8603932b3e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 2, page 3, first sufficient track exchange",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+    "revision": "a35e1aaf5e6d7ceec0a8bf0e6d8f7a09124bbd1b",
+    "sha256": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c"
+  },
+  "source_digest": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c",
+  "sources": {
+    "README.md": {
+      "sha256": "97efa3c447ff7790a630220029a5688019111837597834a9bc2124af7ec4277c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\nimport Mathlib.Data.Int.Basic\nimport Mathlib.Data.Set.Basic\n\n/-- A nonempty path is recorded by its interior vertices and edge weights.\nThe endpoints are supplied separately. -/\nstructure ExchangePiece (V : Type) where\n  interior : List V\n  weights : List ℤ\n\ndef exchangeVertices {V : Type} (a b : V) (p : ExchangePiece V) : List V :=\n  a :: (p.interior ++ [b])\n\ndef exchangeEdgeChain {V : Type} (G : V → V → ℤ → Prop) (vs : List V)\n    (weights : List ℤ) : Prop :=\n  weights.length + 1 = vs.length ∧\n    ∀ e ∈ (vs.zip (vs.drop 1)).zip weights, G e.1.1 e.1.2 e.2\n\ndef exchangePath {V : Type} (G : V → V → ℤ → Prop) (a b : V)\n    (p : ExchangePiece V) : Prop :=\n  (exchangeVertices a b p).Nodup ∧\n    exchangeEdgeChain G (exchangeVertices a b p) p.weights\n\ndef exchangeCycle {V : Type} (G : V → V → ℤ → Prop) (vs : List V)\n    (weights : List ℤ) : Prop :=\n  3 ≤ weights.length ∧ vs.head? = vs.getLast? ∧\n    vs.dropLast.Nodup ∧ exchangeEdgeChain G vs weights\n\ndef exchangeMeetOnly {V : Type} (p q : List V) (a : V) : Prop :=\n  ∀ x, x ∈ p → x ∈ q → x = a\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) (G : V → V → ℤ → Prop),\n    (∀ a b w, G a b w → G b a w) →\n    ∀ (s x y : V) (A B R S Q : ExchangePiece V) (c : ℤ),\n      exchangePath G s x A → exchangePath G s y B →\n      exchangePath G x s R → exchangePath G y s S → exchangePath G x y Q →\n      A.weights.sum + R.weights.sum = c → B.weights.sum + S.weights.sum = c →\n      exchangeMeetOnly (exchangeVertices s x A) (exchangeVertices y s S) s →\n      exchangeMeetOnly (exchangeVertices s y B) (exchangeVertices x s R) s →\n      exchangeMeetOnly (exchangeVertices s x A) (exchangeVertices x y Q) x →\n      exchangeMeetOnly (exchangeVertices s y B) (exchangeVertices x y Q) y →\n      exchangeMeetOnly (exchangeVertices x s R) (exchangeVertices x y Q) x →\n      exchangeMeetOnly (exchangeVertices y s S) (exchangeVertices x y Q) y →\n      (∀ w ∈ Q.weights, w = 1) →\n      let v₁ := s :: (B.interior ++ [y] ++ Q.interior.reverse ++ [x] ++ R.interior ++ [s])\n      let v₂ := s :: (A.interior ++ [x] ++ Q.interior ++ [y] ++ S.interior ++ [s])\n      let w₁ := B.weights ++ Q.weights.reverse ++ R.weights\n      let w₂ := A.weights ++ Q.weights ++ S.weights\n      exchangeCycle G v₁ w₁ ∧ exchangeCycle G v₂ w₂ ∧\n        w₁.sum + w₂.sum = 2 * c + 2 * (Q.weights.length : ℤ) ∧\n        (c < w₁.sum ∨ c < w₂.sum)\n",
+    "state": "preparing",
+    "target_digest": "da3e7dfd56bf1559646d97d8c2e8ea767d37065953a651b68602ee8603932b3e"
+  },
+  "target_id": "proposition"
+}
